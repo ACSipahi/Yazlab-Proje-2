@@ -38,6 +38,11 @@ services:
     volumes:
       - ./grafana/provisioning:/etc/grafana/provisioning:ro
 
+  spark:
+    image: apache/spark:3.5.3
+    command: ["sleep", "infinity"]
+    volumes:
+      - ./spark:/opt/app
 
 volumes:
   clickhouse-data:    
