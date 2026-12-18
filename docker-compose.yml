@@ -39,10 +39,14 @@ services:
       - ./grafana/provisioning:/etc/grafana/provisioning:ro
 
   spark:
-    image: apache/spark:3.5.3
-    command: ["sleep", "infinity"]
+    image: apache/spark:3.5.3-python3
+    depends_on:
+      - kafka
+      - clickhouse
+    command: ["/opt/spark/bin/spark-submit", "--packages", "org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.3", "--conf", "spark.jars.ivy=/tmp/ivy", "/opt/app/stream.py"]
     volumes:
       - ./spark:/opt/app
+    restart: on-failure
 
 volumes:
   clickhouse-data:    

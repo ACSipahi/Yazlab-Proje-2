@@ -19,4 +19,4 @@ CREATE TABLE IF NOT EXISTS traffic.decisions (
     old_plan String,
     new_plan String,
     created_at DateTime64(3) DEFAULT now64(3)
-) ENGINE = MergeTree ORDER BY (run_id, junction, sim_time);
+) ReplacingMergeTree(processed_at) ORDER BY (run_id, junction, sim_time);
