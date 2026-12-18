@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-16T16:34:41.862063+03:00 by Eclipse SUMO sumo 1.29.0
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="C:/Users/User/Desktop/SumoSimulations/../../Sumo/2026-12-10-20-14-21/osm.net.xml.gz"/>
+        <route-files value="C:/Users/User/Desktop/SumoSimulations/../../Sumo/2026-12-10-20-14-21/osm.passenger.trips.xml"/>
+        <additional-files value="C:/Users/User/Desktop/SumoSimulations/../../Sumo/2026-12-10-20-14-21/osm.poly.xml.gz,C:/Users/User/Desktop/SumoSimulations/../../Sumo/2026-12-10-20-14-21/output.add.xml"/>
+    </input>
+
+    <output>
+        <tripinfo-output value="C:/Users/User/Desktop/SumoSimulations/../../Sumo/2026-12-10-20-14-21/tripinfos.xml"/>
+        <statistic-output value="C:/Users/User/Desktop/SumoSimulations/../../Sumo/2026-12-10-20-14-21/stats.xml"/>
+    </output>
+
+    <time>
+        <step-length value="1"/>
+    </time>
+
+    <processing>
+        <ignore-route-errors value="true"/>
+        <tls.actuated.jam-threshold value="30"/>
+    </processing>
+
+    <routing>
+        <device.rerouting.adaptation-steps value="18"/>
+        <device.rerouting.adaptation-interval value="10"/>
+    </routing>
+
+    <report>
+        <verbose value="true"/>
+        <duration-log.statistics value="true"/>
+        <no-step-log value="true"/>
+    </report>
+
+    <traci_server>
+        <remote-port value="65008"/>
+    </traci_server>
+
+    <random_number>
+        <random value="true"/>
+    </random_number>
+
+    <gui_only>
+        <gui-settings-file value="C:/Users/User/Desktop/SumoSimulations/../../Sumo/2026-12-10-20-14-21/osm.view.xml"/>
+        <start value="true"/>
+    </gui_only>
+
+</sumoConfiguration>
+-->
+
+<tripinfos xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/tripinfo_file.xsd">
+    <tripinfo id="veh1" depart="14.00" departLane="215365492#1_0" departPos="5.10" departSpeed="25.12" departDelay="0.70" arrival="53.00" arrivalLane="215365535#2_0" arrivalPos="201.80" arrivalSpeed="24.58" duration="39.00" routeLength="441.20" waitingTime="11.00" waitingCount="1" stopTime="0.00" timeLoss="20.89" rerouteNo="0" devices="tripinfo_veh1 routing_veh1" vType="veh_passenger" speedFactor="0.90" vaporized=""/>
+    <tripinfo id="veh0" depart="0.00" departLane="215365462#0_0" departPos="5.10" departSpeed="30.05" departDelay="0.00" arrival="59.00" arrivalLane="1026371423_0" arrivalPos="301.11" arrivalSpeed="29.51" duration="59.00" routeLength="1238.73" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="15.53" rerouteNo="1" devices="tripinfo_veh0 routing_veh0" vType="veh_passenger" speedFactor="1.08" vaporized=""/>
+    <tripinfo id="veh2" depart="27.00" departLane="215365513_1" departPos="5.10" departSpeed="27.07" departDelay="0.40" arrival="86.00" arrivalLane="1026371423_0" arrivalPos="301.11" arrivalSpeed="25.85" duration="59.00" routeLength="1042.93" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="17.38" rerouteNo="1" devices="tripinfo_veh2 routing_veh2" vType="veh_passenger" speedFactor="0.97" vaporized=""/>
+    <tripinfo id="veh4" depart="54.00" departLane="-1026371423_0" departPos="5.10" departSpeed="26.70" departDelay="0.80" arrival="98.00" arrivalLane="1066964376#1-AddedOnRampEdge_2" arrivalPos="96.75" arrivalSpeed="25.47" duration="44.00" routeLength="758.61" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="13.12" rerouteNo="1" devices="tripinfo_veh4 routing_veh4" vType="veh_passenger" speedFactor="0.96" vaporized=""/>
+    <tripinfo id="veh3" depart="40.00" departLane="122584334#0_0" departPos="5.10" departSpeed="28.85" departDelay="0.10" arrival="119.00" arrivalLane="1026371423_0" arrivalPos="301.11" arrivalSpeed="27.66" duration="79.00" routeLength="2023.79" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="7.38" rerouteNo="1" devices="tripinfo_veh3 routing_veh3" vType="veh_passenger" speedFactor="1.04" vaporized=""/>
+    <tripinfo id="veh6" depart="80.00" departLane="1066964376#1_1" departPos="5.10" departSpeed="15.04" departDelay="0.20" arrival="129.00" arrivalLane="215365492#1_0" arrivalPos="215.13" arrivalSpeed="25.62" duration="49.00" routeLength="548.37" waitingTime="6.00" waitingCount="1" stopTime="0.00" timeLoss="24.15" rerouteNo="1" devices="tripinfo_veh6 routing_veh6" vType="veh_passenger" speedFactor="0.93" vaporized=""/>
+    <tripinfo id="veh5" depart="67.00" departLane="215365462#0_0" departPos="5.10" departSpeed="20.85" departDelay="0.50" arrival="134.00" arrivalLane="215365415#4_1" arrivalPos="36.98" arrivalSpeed="20.28" duration="67.00" routeLength="1056.59" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="11.44" rerouteNo="1" devices="tripinfo_veh5 routing_veh5" vType="veh_passenger" speedFactor="0.75" vaporized=""/>
+    <tripinfo id="veh8" depart="107.00" departLane="217139317_1" departPos="5.10" departSpeed="0.19" departDelay="0.60" arrival="173.00" arrivalLane="206145955#1_0" arrivalPos="1260.17" arrivalSpeed="29.69" duration="66.00" routeLength="1514.76" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="14.24" rerouteNo="1" devices="tripinfo_veh8 routing_veh8" vType="veh_passenger" speedFactor="1.09" vaporized=""/>
+</tripinfos>

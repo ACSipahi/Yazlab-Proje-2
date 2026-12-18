@@ -1,0 +1,7 @@
+<configuration>
+    <bbox value="29.957051753997806,40.75376682577553,29.969372749328617,40.75929320751397"/>
+    <output-dir value="C:\Users\User\Sumo\2026-12-10-18-36-27"/>
+    <road-types value="{&quot;Highway&quot;: [&quot;motorway&quot;, &quot;motorway_link&quot;, &quot;trunk&quot;, &quot;trunk_link&quot;, &quot;primary&quot;, &quot;primary_link&quot;, &quot;secondary&quot;, &quot;secondary_link&quot;], &quot;Railway&quot;: [], &quot;Aeroway&quot;: [], &quot;Waterway&quot;: [], &quot;Aerialway&quot;: [], &quot;Route&quot;: []}"/>
+    <shapes value="True"/>
+    <gzip value="True"/>
+</configuration>
