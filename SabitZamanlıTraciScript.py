@@ -1,30 +1,36 @@
 import os
 import sys
-
+import pathlib
+from pathlib import Path
 if 'SUMO_HOME' in os.environ:
     tools = os.path.join(os.environ['SUMO_HOME'], 'tools')
     sys.path.append(tools)
 else:
     sys.exit
 import traci
+#Kullanılacak sumo configlerin scripte göre konumları
+script_directory = Path(__file__).resolve().parent
+config_1_path = script_directory/"SUMO"/"2026-12-10-20-14-21"/"seritlerinkapanmasi.sumocfg"
+config_2_path = script_directory/"SUMO"/"2026-12-10-20-12-47"/"normal.sumocfg"
+config_3_path = script_directory/"SUMO"/"2026-12-10-20-01-16"/"yanyolkatilimartisi.sumocfg" 
 #Kullanlıcak sumo simülasyonlarının configleri
 Sumo_config_1 = [
     'sumo',
-    '-c', 'seritlerinkapanmasi.sumocfg',
+    '-c', config_1_path,
     '--step-length','1',
     '--random',
     '--start'
 ]
 Sumo_config_2 = [
     'sumo',
-    '-c', 'normal.sumocfg',
+    '-c', config_2_path,
     '--step-length','1',
     '--random',
     '--start'
 ]
 Sumo_config_3 = [
     'sumo',
-    '-c', '-yanyolkatilimartisi.sumocfg',
+    '-c', config_3_path,
     '--step-length','1',
     '--random',
     '--start'
