@@ -62,7 +62,7 @@ duruş sayısı, throughput, CO2, kuyruk, gecikme).
 
 ### Dashboard
 
-http://localhost:3000 adresini aç. İlk giriş: kullanıcı `admin`, şifre `admin`.
+http://localhost:3000 adresini aç. İlk giriş: kullanıcı `admin`, şifre `aziz6112`.
 **Dashboards → Trafik Sinyal Kontrolü**, üstteki **Koşu** menüsünden bir koşu seçilir.
 
 ## Klasörler
