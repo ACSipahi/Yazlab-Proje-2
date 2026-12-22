@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-18T15:37:07.939964+03:00 by Eclipse SUMO sumo 1.29.0
+<!-- generated on 2026-12-21T16:56:43.976780+03:00 by Eclipse SUMO sumo 1.29.0
 <sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
 
     <input>
-        <net-file value="C:\Users\User\Documents\GitHub\Yazlab-Proje-2\SUMO\2026-12-10-20-14-21\../../Sumo/2026-12-10-20-14-21/osm.net.xml.gz"/>
-        <route-files value="C:\Users\User\Documents\GitHub\Yazlab-Proje-2\SUMO\2026-12-10-20-14-21\../../Sumo/2026-12-10-20-14-21/osm.passenger.trips.xml"/>
-        <additional-files value="C:\Users\User\Documents\GitHub\Yazlab-Proje-2\SUMO\2026-12-10-20-14-21\../../Sumo/2026-12-10-20-14-21/osm.poly.xml.gz,C:\Users\User\Documents\GitHub\Yazlab-Proje-2\SUMO\2026-12-10-20-14-21\../../Sumo/2026-12-10-20-14-21/output.add.xml"/>
+        <net-file value="osm.net.xml.gz"/>
+        <route-files value="osm.passenger.trips.xml"/>
+        <additional-files value="osm.poly.xml.gz,output.add.xml"/>
     </input>
 
     <output>
-        <tripinfo-output value="C:\Users\User\Documents\GitHub\Yazlab-Proje-2\SUMO\2026-12-10-20-14-21\../../Sumo/2026-12-10-20-14-21/tripinfos.xml"/>
-        <statistic-output value="C:\Users\User\Documents\GitHub\Yazlab-Proje-2\SUMO\2026-12-10-20-14-21\../../Sumo/2026-12-10-20-14-21/stats.xml"/>
+        <tripinfo-output value="C:\Users\oaziz\Desktop\Yazlab-Proje-2\results\raw\serit-adaptive-3.tripinfo.xml"/>
+        <statistic-output value="stats.xml"/>
     </output>
 
     <time>
@@ -30,34 +30,38 @@
 
     <report>
         <verbose value="true"/>
+        <no-warnings value="true"/>
         <duration-log.statistics value="true"/>
         <no-step-log value="true"/>
     </report>
 
+    <emissions>
+        <device.emissions.probability value="1"/>
+    </emissions>
+
     <traci_server>
-        <remote-port value="56768"/>
+        <remote-port value="64080"/>
     </traci_server>
 
     <random_number>
-        <random value="true"/>
+        <seed value="3"/>
     </random_number>
 
     <gui_only>
-        <gui-settings-file value="C:\Users\User\Documents\GitHub\Yazlab-Proje-2\SUMO\2026-12-10-20-14-21\../../Sumo/2026-12-10-20-14-21/osm.view.xml"/>
-        <start value="true"/>
+        <gui-settings-file value="osm.view.xml"/>
     </gui_only>
 
 </sumoConfiguration>
 -->
 
 <statistics xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/statistic_file.xsd">
-    <performance clockBegin="184648.51" clockEnd="184681.21" clockDuration="32.70" traciDuration="32.00" realTimeFactor="110.09" vehicleUpdatesPerSecond="1796.55" personUpdatesPerSecond="0.00" begin="0.00" end="3600.00" duration="3600.00"/>
-    <vehicles loaded="271" inserted="271" running="12" waiting="0"/>
-    <teleports total="40" jam="0" yield="0" wrongLane="40"/>
+    <performance clockBegin="487873.79" clockEnd="487994.59" clockDuration="120.80" traciDuration="119.40" realTimeFactor="29.80" vehicleUpdatesPerSecond="570.10" personUpdatesPerSecond="0.00" begin="0.00" end="3600.00" duration="3600.00"/>
+    <vehicles loaded="271" inserted="271" running="13" waiting="0"/>
+    <teleports total="44" jam="0" yield="4" wrongLane="40"/>
     <safety collisions="0" emergencyStops="0" emergencyBraking="0"/>
     <persons loaded="0" running="0" jammed="0"/>
     <personTeleports total="0" abortWait="0" wrongDest="0"/>
-    <vehicleTripStatistics count="259" routeLength="1633.65" speed="13.10" duration="217.52" waitingTime="137.85" timeLoss="156.80" departDelay="1.53" departDelayWaiting="-1.00" totalTravelTime="56337.00" totalDepartDelay="397.06"/>
+    <vehicleTripStatistics count="258" routeLength="1632.55" speed="11.40" duration="257.18" waitingTime="175.41" timeLoss="195.73" departDelay="1.66" departDelayWaiting="-1.00" totalTravelTime="66353.00" totalDepartDelay="427.97"/>
     <pedestrianStatistics number="0" routeLength="0.00" duration="0.00" timeLoss="0.00"/>
     <rideStatistics number="0"/>
     <transportStatistics number="0"/>

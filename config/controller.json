@@ -6,16 +6,42 @@
   "hysteresis": 0.8,
   "min_green": 10,
   "thresholds": {
-    "medium": {"queue": 1.0, "waiting": 3.0},
-    "high":   {"queue": 3.0, "waiting": 10.0}
+    "medium": {
+      "queue": 1.0,
+      "waiting": 3.0
+    },
+    "high": {
+      "queue": 3.0,
+      "waiting": 10.0
+    }
   },
   "plans": {
-    "low":    {"green_scale": 0.6},
-    "medium": {"green_scale": 1.0},
-    "high":   {"green_scale": 1.5}
+    "low": {
+      "green_scale": 0.6
+    },
+    "medium": {
+      "green_scale": 1.0
+    },
+    "high": {
+      "green_scale": 1.5
+    }
   },
   "junctions": {
-    "A": {"junction": "junction_A", "tls": "cluster_1369393894_2361125091_2361125095_2373102293_#6more"},
-    "B": {"junction": "junction_B", "tls": "GS_cluster_1369393928_2161448531_2161448533_9797034072"}
+    "A": {
+      "junction": "junction_A",
+      "tls": "cluster_1369393894_2361125091_2361125095_2373102293_#6more"
+    },
+    "B": {
+      "junction": "junction_B",
+      "tls": "GS_cluster_1369393928_2161448531_2161448533_9797034072"
+    },
+    "C1": {
+      "junction": "junction_C_1",
+      "tls": "junction_C_1"
+    },
+    "C2": {
+      "junction": "junction_C_2",
+      "tls": "junction_C_2"
+    }
   }
 }

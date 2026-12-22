@@ -9,7 +9,7 @@ CREATE TABLE IF NOT EXISTS traffic.metrics (
     occupancy Float64,
     produced_at DateTime64(3),
     processed_at DateTime64(3) DEFAULT now64(3)
-) ENGINE = MergeTree ORDER BY (run_id, junction, window_start);
+) ENGINE = ReplacingMergeTree(processed_at) ORDER BY (run_id, junction, window_start);
 
 CREATE TABLE IF NOT EXISTS traffic.decisions (
     run_id String,
@@ -18,5 +18,6 @@ CREATE TABLE IF NOT EXISTS traffic.decisions (
     level String,
     old_plan String,
     new_plan String,
+    latency_ms Float64 DEFAULT 0,
     created_at DateTime64(3) DEFAULT now64(3)
-) ReplacingMergeTree(processed_at) ORDER BY (run_id, junction, sim_time);
+) ENGINE = MergeTree ORDER BY (run_id, junction, sim_time);

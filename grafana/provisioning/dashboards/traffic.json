@@ -1,0 +1,876 @@
+{
+  "uid": "traffic-main",
+  "title": "Trafik Sinyal Kontrolü",
+  "schemaVersion": 39,
+  "version": 2,
+  "refresh": "5s",
+  "time": {
+    "from": "now-15m",
+    "to": "now"
+  },
+  "timezone": "browser",
+  "tags": [
+    "trafik"
+  ],
+  "templating": {
+    "list": [
+      {
+        "name": "run_id",
+        "label": "Koşu",
+        "type": "custom",
+        "multi": false,
+        "includeAll": false,
+        "query": "normal-fixed-1,normal-fixed-2,normal-fixed-3,normal-adaptive-1,normal-adaptive-2,normal-adaptive-3,yanyol-fixed-1,yanyol-fixed-2,yanyol-fixed-3,yanyol-adaptive-1,yanyol-adaptive-2,yanyol-adaptive-3,serit-fixed-1,serit-fixed-2,serit-fixed-3,serit-adaptive-1,serit-adaptive-2,serit-adaptive-3",
+        "current": {
+          "text": "normal-adaptive-1",
+          "value": "normal-adaptive-1"
+        },
+        "options": [
+          {
+            "text": "normal-fixed-1",
+            "value": "normal-fixed-1",
+            "selected": false
+          },
+          {
+            "text": "normal-fixed-2",
+            "value": "normal-fixed-2",
+            "selected": false
+          },
+          {
+            "text": "normal-fixed-3",
+            "value": "normal-fixed-3",
+            "selected": false
+          },
+          {
+            "text": "normal-adaptive-1",
+            "value": "normal-adaptive-1",
+            "selected": true
+          },
+          {
+            "text": "normal-adaptive-2",
+            "value": "normal-adaptive-2",
+            "selected": false
+          },
+          {
+            "text": "normal-adaptive-3",
+            "value": "normal-adaptive-3",
+            "selected": false
+          },
+          {
+            "text": "yanyol-fixed-1",
+            "value": "yanyol-fixed-1",
+            "selected": false
+          },
+          {
+            "text": "yanyol-fixed-2",
+            "value": "yanyol-fixed-2",
+            "selected": false
+          },
+          {
+            "text": "yanyol-fixed-3",
+            "value": "yanyol-fixed-3",
+            "selected": false
+          },
+          {
+            "text": "yanyol-adaptive-1",
+            "value": "yanyol-adaptive-1",
+            "selected": false
+          },
+          {
+            "text": "yanyol-adaptive-2",
+            "value": "yanyol-adaptive-2",
+            "selected": false
+          },
+          {
+            "text": "yanyol-adaptive-3",
+            "value": "yanyol-adaptive-3",
+            "selected": false
+          },
+          {
+            "text": "serit-fixed-1",
+            "value": "serit-fixed-1",
+            "selected": false
+          },
+          {
+            "text": "serit-fixed-2",
+            "value": "serit-fixed-2",
+            "selected": false
+          },
+          {
+            "text": "serit-fixed-3",
+            "value": "serit-fixed-3",
+            "selected": false
+          },
+          {
+            "text": "serit-adaptive-1",
+            "value": "serit-adaptive-1",
+            "selected": false
+          },
+          {
+            "text": "serit-adaptive-2",
+            "value": "serit-adaptive-2",
+            "selected": false
+          },
+          {
+            "text": "serit-adaptive-3",
+            "value": "serit-adaptive-3",
+            "selected": false
+          }
+        ]
+      }
+    ]
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "K1 (A): seçili sinyal planı",
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "clickhouse"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "options": {
+        "reduceOptions": {
+          "values": false,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "/.*/"
+        },
+        "textMode": "value",
+        "colorMode": "background"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "noValue": "karar yok (sabit zamanlı)",
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "plan_low": {
+                  "text": "Düşük (kısa çevrim)",
+                  "color": "green",
+                  "index": 0
+                },
+                "plan_medium": {
+                  "text": "Orta (temel plan)",
+                  "color": "yellow",
+                  "index": 1
+                },
+                "plan_high": {
+                  "text": "Yüksek (uzun çevrim)",
+                  "color": "red",
+                  "index": 2
+                }
+              }
+            }
+          ],
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "dark-blue"
+          }
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "clickhouse"
+          },
+          "editorType": "sql",
+          "format": 1,
+          "queryType": "table",
+          "rawSql": "SELECT new_plan AS plan FROM traffic.decisions WHERE run_id = '${run_id}' AND junction = 'A' ORDER BY sim_time DESC LIMIT 1"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "K2 (B): seçili sinyal planı",
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "clickhouse"
+      },
+      "gridPos": {
+        "x": 6,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "options": {
+        "reduceOptions": {
+          "values": false,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "/.*/"
+        },
+        "textMode": "value",
+        "colorMode": "background"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "noValue": "karar yok (sabit zamanlı)",
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "plan_low": {
+                  "text": "Düşük (kısa çevrim)",
+                  "color": "green",
+                  "index": 0
+                },
+                "plan_medium": {
+                  "text": "Orta (temel plan)",
+                  "color": "yellow",
+                  "index": 1
+                },
+                "plan_high": {
+                  "text": "Yüksek (uzun çevrim)",
+                  "color": "red",
+                  "index": 2
+                }
+              }
+            }
+          ],
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "dark-blue"
+          }
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "clickhouse"
+          },
+          "editorType": "sql",
+          "format": 1,
+          "queryType": "table",
+          "rawSql": "SELECT new_plan AS plan FROM traffic.decisions WHERE run_id = '${run_id}' AND junction = 'B' ORDER BY sim_time DESC LIMIT 1"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "K3 (C1): seçili sinyal planı",
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "clickhouse"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "options": {
+        "reduceOptions": {
+          "values": false,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "/.*/"
+        },
+        "textMode": "value",
+        "colorMode": "background"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "noValue": "karar yok (sabit zamanlı)",
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "plan_low": {
+                  "text": "Düşük (kısa çevrim)",
+                  "color": "green",
+                  "index": 0
+                },
+                "plan_medium": {
+                  "text": "Orta (temel plan)",
+                  "color": "yellow",
+                  "index": 1
+                },
+                "plan_high": {
+                  "text": "Yüksek (uzun çevrim)",
+                  "color": "red",
+                  "index": 2
+                }
+              }
+            }
+          ],
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "dark-blue"
+          }
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "clickhouse"
+          },
+          "editorType": "sql",
+          "format": 1,
+          "queryType": "table",
+          "rawSql": "SELECT new_plan AS plan FROM traffic.decisions WHERE run_id = '${run_id}' AND junction = 'C1' ORDER BY sim_time DESC LIMIT 1"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "K4 (C2): seçili sinyal planı",
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "clickhouse"
+      },
+      "gridPos": {
+        "x": 18,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "options": {
+        "reduceOptions": {
+          "values": false,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "/.*/"
+        },
+        "textMode": "value",
+        "colorMode": "background"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "noValue": "karar yok (sabit zamanlı)",
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "plan_low": {
+                  "text": "Düşük (kısa çevrim)",
+                  "color": "green",
+                  "index": 0
+                },
+                "plan_medium": {
+                  "text": "Orta (temel plan)",
+                  "color": "yellow",
+                  "index": 1
+                },
+                "plan_high": {
+                  "text": "Yüksek (uzun çevrim)",
+                  "color": "red",
+                  "index": 2
+                }
+              }
+            }
+          ],
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "dark-blue"
+          }
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "clickhouse"
+          },
+          "editorType": "sql",
+          "format": 1,
+          "queryType": "table",
+          "rawSql": "SELECT new_plan AS plan FROM traffic.decisions WHERE run_id = '${run_id}' AND junction = 'C2' ORDER BY sim_time DESC LIMIT 1"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "type": "timeseries",
+      "title": "Kuyruk uzunluğu (araç)",
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "clickhouse"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 4,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "custom": {
+            "lineWidth": 2,
+            "showPoints": "never"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "clickhouse"
+          },
+          "editorType": "sql",
+          "format": 1,
+          "queryType": "table",
+          "rawSql": "SELECT processed_at AS time, queue AS \"K1 (A)\" FROM traffic.metrics FINAL WHERE run_id = '${run_id}' AND junction = 'A' AND $__timeFilter(processed_at) ORDER BY time"
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "clickhouse"
+          },
+          "editorType": "sql",
+          "format": 1,
+          "queryType": "table",
+          "rawSql": "SELECT processed_at AS time, queue AS \"K2 (B)\" FROM traffic.metrics FINAL WHERE run_id = '${run_id}' AND junction = 'B' AND $__timeFilter(processed_at) ORDER BY time"
+        },
+        {
+          "refId": "C",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "clickhouse"
+          },
+          "editorType": "sql",
+          "format": 1,
+          "queryType": "table",
+          "rawSql": "SELECT processed_at AS time, queue AS \"K3 (C1)\" FROM traffic.metrics FINAL WHERE run_id = '${run_id}' AND junction = 'C1' AND $__timeFilter(processed_at) ORDER BY time"
+        },
+        {
+          "refId": "D",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "clickhouse"
+          },
+          "editorType": "sql",
+          "format": 1,
+          "queryType": "table",
+          "rawSql": "SELECT processed_at AS time, queue AS \"K4 (C2)\" FROM traffic.metrics FINAL WHERE run_id = '${run_id}' AND junction = 'C2' AND $__timeFilter(processed_at) ORDER BY time"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "type": "timeseries",
+      "title": "Ortalama bekleme (sn)",
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "clickhouse"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 4,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "custom": {
+            "lineWidth": 2,
+            "showPoints": "never"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "clickhouse"
+          },
+          "editorType": "sql",
+          "format": 1,
+          "queryType": "table",
+          "rawSql": "SELECT processed_at AS time, waiting AS \"K1 (A)\" FROM traffic.metrics FINAL WHERE run_id = '${run_id}' AND junction = 'A' AND $__timeFilter(processed_at) ORDER BY time"
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "clickhouse"
+          },
+          "editorType": "sql",
+          "format": 1,
+          "queryType": "table",
+          "rawSql": "SELECT processed_at AS time, waiting AS \"K2 (B)\" FROM traffic.metrics FINAL WHERE run_id = '${run_id}' AND junction = 'B' AND $__timeFilter(processed_at) ORDER BY time"
+        },
+        {
+          "refId": "C",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "clickhouse"
+          },
+          "editorType": "sql",
+          "format": 1,
+          "queryType": "table",
+          "rawSql": "SELECT processed_at AS time, waiting AS \"K3 (C1)\" FROM traffic.metrics FINAL WHERE run_id = '${run_id}' AND junction = 'C1' AND $__timeFilter(processed_at) ORDER BY time"
+        },
+        {
+          "refId": "D",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "clickhouse"
+          },
+          "editorType": "sql",
+          "format": 1,
+          "queryType": "table",
+          "rawSql": "SELECT processed_at AS time, waiting AS \"K4 (C2)\" FROM traffic.metrics FINAL WHERE run_id = '${run_id}' AND junction = 'C2' AND $__timeFilter(processed_at) ORDER BY time"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "type": "timeseries",
+      "title": "Doluluk",
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "clickhouse"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 12,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "custom": {
+            "lineWidth": 2,
+            "showPoints": "never"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "clickhouse"
+          },
+          "editorType": "sql",
+          "format": 1,
+          "queryType": "table",
+          "rawSql": "SELECT processed_at AS time, occupancy AS \"K1 (A)\" FROM traffic.metrics FINAL WHERE run_id = '${run_id}' AND junction = 'A' AND $__timeFilter(processed_at) ORDER BY time"
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "clickhouse"
+          },
+          "editorType": "sql",
+          "format": 1,
+          "queryType": "table",
+          "rawSql": "SELECT processed_at AS time, occupancy AS \"K2 (B)\" FROM traffic.metrics FINAL WHERE run_id = '${run_id}' AND junction = 'B' AND $__timeFilter(processed_at) ORDER BY time"
+        },
+        {
+          "refId": "C",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "clickhouse"
+          },
+          "editorType": "sql",
+          "format": 1,
+          "queryType": "table",
+          "rawSql": "SELECT processed_at AS time, occupancy AS \"K3 (C1)\" FROM traffic.metrics FINAL WHERE run_id = '${run_id}' AND junction = 'C1' AND $__timeFilter(processed_at) ORDER BY time"
+        },
+        {
+          "refId": "D",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "clickhouse"
+          },
+          "editorType": "sql",
+          "format": 1,
+          "queryType": "table",
+          "rawSql": "SELECT processed_at AS time, occupancy AS \"K4 (C2)\" FROM traffic.metrics FINAL WHERE run_id = '${run_id}' AND junction = 'C2' AND $__timeFilter(processed_at) ORDER BY time"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "type": "state-timeline",
+      "title": "Kontrol değişiklikleri (zaman çizelgesi)",
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "clickhouse"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 12,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "fillOpacity": 80
+          },
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "1": {
+                  "text": "Düşük",
+                  "color": "green",
+                  "index": 0
+                },
+                "2": {
+                  "text": "Orta",
+                  "color": "yellow",
+                  "index": 1
+                },
+                "3": {
+                  "text": "Yüksek",
+                  "color": "red",
+                  "index": 2
+                }
+              }
+            }
+          ]
+        },
+        "overrides": []
+      },
+      "options": {
+        "showValue": "never",
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "clickhouse"
+          },
+          "editorType": "sql",
+          "format": 1,
+          "queryType": "table",
+          "rawSql": "SELECT created_at AS time, multiIf(level = 'low', 1, level = 'medium', 2, 3) AS \"K1 (A)\" FROM traffic.decisions WHERE run_id = '${run_id}' AND junction = 'A' AND $__timeFilter(created_at) ORDER BY time"
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "clickhouse"
+          },
+          "editorType": "sql",
+          "format": 1,
+          "queryType": "table",
+          "rawSql": "SELECT created_at AS time, multiIf(level = 'low', 1, level = 'medium', 2, 3) AS \"K2 (B)\" FROM traffic.decisions WHERE run_id = '${run_id}' AND junction = 'B' AND $__timeFilter(created_at) ORDER BY time"
+        },
+        {
+          "refId": "C",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "clickhouse"
+          },
+          "editorType": "sql",
+          "format": 1,
+          "queryType": "table",
+          "rawSql": "SELECT created_at AS time, multiIf(level = 'low', 1, level = 'medium', 2, 3) AS \"K3 (C1)\" FROM traffic.decisions WHERE run_id = '${run_id}' AND junction = 'C1' AND $__timeFilter(created_at) ORDER BY time"
+        },
+        {
+          "refId": "D",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "clickhouse"
+          },
+          "editorType": "sql",
+          "format": 1,
+          "queryType": "table",
+          "rawSql": "SELECT created_at AS time, multiIf(level = 'low', 1, level = 'medium', 2, 3) AS \"K4 (C2)\" FROM traffic.decisions WHERE run_id = '${run_id}' AND junction = 'C2' AND $__timeFilter(created_at) ORDER BY time"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "type": "stat",
+      "title": "Uçtan uca gecikme (Kafka → ClickHouse, ort.)",
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "clickhouse"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 20,
+        "w": 8,
+        "h": 4
+      },
+      "options": {
+        "reduceOptions": {
+          "values": false,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "/.*/"
+        },
+        "colorMode": "none"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms",
+          "decimals": 0,
+          "noValue": "-"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "clickhouse"
+          },
+          "editorType": "sql",
+          "format": 1,
+          "queryType": "table",
+          "rawSql": "SELECT avg(toUnixTimestamp64Milli(processed_at) - toUnixTimestamp64Milli(produced_at)) AS v FROM traffic.metrics FINAL WHERE run_id = '${run_id}'"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "type": "stat",
+      "title": "Karar gecikmesi (SUMO ölçümü → karar, ort.)",
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "clickhouse"
+      },
+      "gridPos": {
+        "x": 8,
+        "y": 20,
+        "w": 8,
+        "h": 4
+      },
+      "options": {
+        "reduceOptions": {
+          "values": false,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "/.*/"
+        },
+        "colorMode": "none"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms",
+          "decimals": 0,
+          "noValue": "-"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "clickhouse"
+          },
+          "editorType": "sql",
+          "format": 1,
+          "queryType": "table",
+          "rawSql": "SELECT avg(latency_ms) AS v FROM traffic.decisions WHERE run_id = '${run_id}'"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "type": "stat",
+      "title": "İşlenen pencere kaydı",
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "clickhouse"
+      },
+      "gridPos": {
+        "x": 16,
+        "y": 20,
+        "w": 8,
+        "h": 4
+      },
+      "options": {
+        "reduceOptions": {
+          "values": false,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "/.*/"
+        },
+        "colorMode": "none"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "noValue": "-"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "clickhouse"
+          },
+          "editorType": "sql",
+          "format": 1,
+          "queryType": "table",
+          "rawSql": "SELECT count() AS v FROM traffic.metrics FINAL WHERE run_id = '${run_id}'"
+        }
+      ]
+    }
+  ]
+}

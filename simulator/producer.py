@@ -203,7 +203,7 @@ def main():
     cmd = ["sumo", "-c", a.config, "--seed", str(a.seed),
            "--step-length", "1", "--no-step-log", "true", "--no-warnings", "true"]
     if a.tripinfo:
-        cmd += ["--tripinfo-output", a.tripinfo]
+        cmd += ["--tripinfo-output", a.tripinfo, "--device.emissions.probability", "1"]
     traci.start(cmd)
 
     jinfo = cfg["junctions"]
@@ -250,9 +250,11 @@ def main():
                         plan_no += 1
                         pending[name] = build_split_plan(jinfo[name]["tls"], d.level, cfg,
                                                          pedges[name], plan_no)
+                    # SUMO'da son ölçümün alınmasından kararın verilmesine geçen süre (ms)
+                    lat = round((time.time() - last_ts[name]) * 1000) if name in last_ts else 0
                     rows.append({"run_id": run_id, "junction": name, "sim_time": sim_time,
                                  "level": d.level, "old_plan": f"plan_{d.old_level}",
-                                 "new_plan": f"plan_{d.level}"})
+                                 "new_plan": f"plan_{d.level}", "latency_ms": lat})
                     if a.dry_run:
                         print(json.dumps({"decision": rows[-1], "metrics": m,
                                           "raw": d.raw_level}, ensure_ascii=False))

@@ -100,7 +100,7 @@ def main():
              .outputMode("update")
              .foreachBatch(to_clickhouse)
              .option("checkpointLocation", "/tmp/checkpoint")
-             .trigger(processingTime="5 seconds")
+             .trigger(processingTime="1 seconds")
              .start())
     query.awaitTermination()
 
